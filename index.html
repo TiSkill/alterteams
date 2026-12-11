@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlterTeams — стримы по CS2 почти каждый день</title>
+<meta name="description" content="AlterTeams — канал Шаха про Counter-Strike 2: катки, турниры и живой чат. Стримы почти каждый день. Смотри на Twitch, поддержи через DonationAlerts.">
+<meta name="theme-color" content="#05080e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AlterTeams — стримы по CS2">
+<meta property="og:description" content="Катки, турниры и живой чат. Почти каждый день на Twitch.">
+<meta property="og:image" content="assets/og-image.png">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="spotlight" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="AlterTeams — на главную">
+      <img class="brand__mark" src="assets/logo-hex.png" alt="" width="40" height="40">
+      <span class="brand__text">ALTER<span>TEAMS</span></span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Основная навигация">
+      <a href="#about">О стриме</a>
+      <a href="#live">Эфир</a>
+      <a href="#rules">Правила</a>
+      <a href="#support">Поддержать</a>
+      <a class="nav__cta" href="https://www.twitch.tv/alterteams" target="_blank" rel="noopener">
+        Смотреть
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 4h16v11l-4 4h-3l-3 3H7v-3H4V4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 9v5M16 9v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </a>
+    </nav>
+
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__glow hero__glow--gold"></div>
+      <div class="hero__glow hero__glow--cyan"></div>
+      <div class="hero__grid"></div>
+      <div class="hero__scan"></div>
+    </div>
+
+    <div class="wrap hero__grid-layout">
+      <div class="hero__copy">
+        <div class="live-pill" id="livePill" data-state="offline" aria-live="polite">
+          <span class="live-pill__dot" aria-hidden="true"></span>
+          <span id="livePillText">Офлайн · почти каждый день в эфире</span>
+        </div>
+
+        <h1 class="hero__title">
+          <span class="hero__title-line">ALTER</span>
+          <span class="hero__title-line hero__title-line--accent">TEAMS</span>
+        </h1>
+
+        <p class="hero__lead">
+          Стримлю <strong>Counter-Strike 2</strong> почти каждый день: катки, турниры и живой чат.
+          Меня зовут Шах — залетай, будет движ.
+        </p>
+
+        <div class="hero__actions">
+          <button class="btn btn--primary" id="watchBtn" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor"/></svg>
+            Смотреть эфир
+          </button>
+          <a class="btn btn--ghost" href="https://www.donationalerts.com/r/alter7ego" target="_blank" rel="noopener">
+            Поддержать
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <dl class="hero__stats">
+          <div class="stat">
+            <dt>подписчиков</dt>
+            <dd id="followers">248</dd>
+          </div>
+          <div class="stat">
+            <dt>старт канала</dt>
+            <dd>2025</dd>
+          </div>
+          <div class="stat">
+            <dt>эфир в среднем</dt>
+            <dd>3 ч</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero__visual">
+        <div class="avatar-wrap" id="avatarWrap">
+          <div class="avatar-hex">
+            <div class="avatar-hex__inner">
+              <img src="assets/avatar-600.jpg" alt="Шах, стример AlterTeams" width="600" height="600">
+            </div>
+          </div>
+          <div class="avatar-tag avatar-tag--game">CS2</div>
+          <div class="avatar-tag avatar-tag--live is-offline">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="avatarLiveText">OFFLINE</span>
+          </div>
+        </div>
+        <div class="hero__banner">
+          <img src="assets/banner.png" alt="Баннер канала AlterTeams: CS2 Live Streams" width="1200" height="480" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>CS2</span><i>✦</i><span>ТУРНИРЫ</span><i>✦</i><span>КАТКИ С ЧАТОМ</span><i>✦</i><span>ALTER TEAMS</span><i>✦</i><span>ПОЧТИ КАЖДЫЙ ДЕНЬ</span><i>✦</i>
+      <span>CS2</span><i>✦</i><span>ТУРНИРЫ</span><i>✦</i><span>КАТКИ С ЧАТОМ</span><i>✦</i><span>ALTER TEAMS</span><i>✦</i><span>ПОЧТИ КАЖДЫЙ ДЕНЬ</span><i>✦</i>
+      <span>CS2</span><i>✦</i><span>ТУРНИРЫ</span><i>✦</i><span>КАТКИ С ЧАТОМ</span><i>✦</i><span>ALTER TEAMS</span><i>✦</i><span>ПОЧТИ КАЖДЫЙ ДЕНЬ</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">01 — О стриме</p>
+          <h2 class="section-title">Шах. CS2.<br><span class="accent">Почти каждый день.</span></h2>
+        </div>
+        <p class="section-head__aside">Канал про Counter-Strike 2 без постановки: катки, турниры и чат, в котором реально отвечают.</p>
+      </div>
+
+      <div class="about">
+        <div class="about__text reveal">
+          <p class="about__lead">
+            AlterTeams — это канал про Counter-Strike 2 без постановки: обычные катки,
+            турниры в ТГК и разговоры в чате. Включаю почти каждый день и захожу в игру.
+          </p>
+          <p>
+            Канал стартовал в сентябре 2025-го. С тех пор правило одно: самое интересное
+            должно быть в эфире, а не в описании. Без монтажных нарезок, без «подождите пять минут» —
+            зашёл, поздоровался, залетел.
+          </p>
+          <p>
+            В чат приходят свои: обсуждаем раунды, собираем пати, спорим про экономику и
+            иногда играем турниры. Заходи, даже если просто посмотреть.
+          </p>
+          <div class="about__chips">
+            <span>Counter-Strike 2</span>
+            <span>Турниры в ТГК</span>
+            <span>Игры с чатом</span>
+            <span>Прямые эфиры</span>
+          </div>
+        </div>
+
+        <div class="about__cards">
+          <article class="card reveal" style="--d:.05s">
+            <span class="card__num">01</span>
+            <h3>Катки</h3>
+            <p>Пылю в CS2, собираю пати с чатом и разбираю раунды прямо по ходу.</p>
+          </article>
+          <article class="card reveal" style="--d:.12s">
+            <span class="card__num">02</span>
+            <h3>Турниры</h3>
+            <p>Турниры в ТГК: играем на результат, но без душноты.</p>
+          </article>
+          <article class="card reveal" style="--d:.19s">
+            <span class="card__num">03</span>
+            <h3>Чат</h3>
+            <p>Здесь уважают друг друга и не токсят. На этом всё держится.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE -->
+  <section class="section section--live" id="live">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">02 — Эфир</p>
+          <h2 class="section-title">Смотрим эфир<br><span class="accent">прямо здесь</span></h2>
+        </div>
+        <p class="section-head__aside">Плеер Twitch, статус канала и последний эфир — без перехода на другой сайт.</p>
+      </div>
+
+      <div class="live">
+        <div class="live__player reveal">
+          <button class="player-frame" id="playerFrame" type="button" aria-label="Запустить плеер Twitch">
+            <span class="player-frame__bg" aria-hidden="true"></span>
+            <span class="player-frame__veil"></span>
+            <span class="player-frame__mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="86" height="86">
+                <path d="M32 6 56 19.5v25L32 58 8 44.5v-25L32 6Z" fill="none" stroke="rgba(0,214,255,.55)" stroke-width="1.6"/>
+                <path d="M32 15 48 24v15L32 48 16 39V24L32 15Z" fill="none" stroke="rgba(255,171,36,.45)" stroke-width="1.2"/>
+              </svg>
+            </span>
+            <span class="player-frame__play">
+              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor"/></svg>
+            </span>
+            <span class="player-frame__label" id="playerLabel">прямой эфир · CS2</span>
+            <span class="player-frame__hint">Нажми, чтобы открыть плеер</span>
+          </button>
+          <div class="player-embed" id="playerEmbed" hidden></div>
+          <div class="player-offline-host" id="playerOffline" hidden></div>
+        </div>
+
+        <aside class="live__panel reveal" style="--d:.1s">
+          <div class="live__state">
+            <span class="live__badge" id="liveStateBadge">Офлайн</span>
+            <p class="live__since" id="lastStream">Последний эфир: —</p>
+          </div>
+
+          <h3 class="live__title" id="liveTitle">Канал сейчас отдыхает</h3>
+          <p class="live__desc" id="liveDesc">
+            Но это ненадолго: эфиры идут почти каждый день. Подпишись на Twitch с уведомлением —
+            и поймаешь старт.
+          </p>
+
+          <div class="live__actions">
+            <a class="btn btn--primary" href="https://www.twitch.tv/alterteams" target="_blank" rel="noopener">
+              Открыть Twitch
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--quiet" href="https://t.me/alterteams1" target="_blank" rel="noopener">Telegram</a>
+          </div>
+
+          <ul class="live__facts">
+            <li><span>Игра</span><b>Counter-Strike 2</b></li>
+            <li><span>Эфиры</span><b>Почти каждый день</b></li>
+            <li><span>Канал с</span><b>20 сентября 2025</b></li>
+            <li><span>Чат</span><b>Открыт всем</b></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section class="section" id="rules">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">03 — Правила чата</p>
+          <h2 class="section-title">Два правила.<br><span class="accent">Этого достаточно.</span></h2>
+        </div>
+        <p class="section-head__aside">Чат открыт всем, модерация на месте. Всё, что нужно, — не мешать другим смотреть.</p>
+      </div>
+
+      <div class="rules">
+        <article class="rule reveal" style="--d:.05s">
+          <span class="rule__num">01</span>
+          <h3>Уважайте друг друга</h3>
+          <p>Разные мнения — нормально. Хамство в адрес зрителей и стримера — нет.</p>
+        </article>
+        <article class="rule reveal" style="--d:.12s">
+          <span class="rule__num">02</span>
+          <h3>Не токсите</h3>
+          <p>Тиммейты ошибаются, и ты тоже. Спокойный чат смотрится лучше, чем громкий.</p>
+        </article>
+        <article class="rule rule--note reveal" style="--d:.19s">
+          <h3>Всё остальное — по-человечески</h3>
+          <p>Спам, реклама и политика остаются за дверью. Модеры следят, но лучше не проверять.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section class="section section--support" id="support">
+    <div class="wrap">
+      <div class="support reveal">
+        <div class="support__glow" aria-hidden="true"></div>
+        <div class="support__copy">
+          <p class="kicker">04 — Поддержать канал</p>
+          <h2 class="support__title">Донат с сообщением<br><span class="accent">прямо в эфир</span></h2>
+          <p class="support__text">
+            Перевод летит в эфир вместе с текстом — и я отвечаю на него вживую.
+            Если контент заходит, это лучший способ сказать «спасибо».
+          </p>
+          <div class="support__actions">
+            <a class="btn btn--primary btn--lg" href="https://www.donationalerts.com/r/alter7ego" target="_blank" rel="noopener">
+              Открыть DonationAlerts
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--quiet" href="https://www.twitch.tv/alterteams" target="_blank" rel="noopener">Подписаться бесплатно</a>
+          </div>
+          <p class="support__note">Бесплатное «спасибо» в чате тоже работает. Правда.</p>
+        </div>
+        <div class="support__art" aria-hidden="true">
+          <svg class="hex-art hex-art--1" viewBox="0 0 200 220" fill="none"><path d="M100 4 196 56v108l-96 52L4 164V56L100 4Z"/><path d="M100 30 172 70v80l-72 40-72-40V70l72-40Z" stroke-dasharray="10 12"/></svg>
+          <svg class="hex-art hex-art--2" viewBox="0 0 200 220" fill="none"><path d="M100 4 196 56v108l-96 52L4 164V56L100 4Z"/><path d="M100 62 150 90v50l-50 28-50-28V90l50-28Z"/></svg>
+          <svg class="hex-art hex-art--3" viewBox="0 0 200 220" fill="none"><path d="M100 4 196 56v108l-96 52L4 164V56L100 4Z"/><path d="M100 62 150 90v50l-50 28-50-28V90l50-28Z"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIALS -->
+  <section class="section" id="socials">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">05 — Где меня найти</p>
+          <h2 class="section-title">Все ссылки<br><span class="accent">в одном месте</span></h2>
+        </div>
+        <p class="section-head__aside">Эфиры, донаты и короткие видео. Сохрани страницу, чтобы не искать заново.</p>
+      </div>
+
+      <div class="socials">
+        <a class="social reveal" data-kind="twitch" href="https://www.twitch.tv/alterteams" target="_blank" rel="noopener" style="--d:.05s">
+          <span class="social__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 4h16v11l-4 4h-3l-3 3H7v-3H4V4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M11 9v5M16 9v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span class="social__body">
+            <span class="social__label">Twitch</span>
+            <span class="social__handle">twitch.tv/alterteams</span>
+          </span>
+          <span class="social__arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="social reveal" data-kind="donate" href="https://www.donationalerts.com/r/alter7ego" target="_blank" rel="noopener" style="--d:.11s">
+          <span class="social__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="social__body">
+            <span class="social__label">DonationAlerts</span>
+            <span class="social__handle">donationalerts.com/r/alter7ego</span>
+          </span>
+          <span class="social__arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="social reveal" data-kind="tiktok" href="https://www.tiktok.com/@alterteams" target="_blank" rel="noopener" style="--d:.17s">
+          <span class="social__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M14 4v9.2a3.6 3.6 0 1 1-3-3.55" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14 4c.3 2.4 1.9 3.9 4.3 4.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span class="social__body">
+            <span class="social__label">TikTok</span>
+            <span class="social__handle">@alterteams</span>
+          </span>
+          <span class="social__arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="social reveal" data-kind="telegram" href="https://t.me/alterteams1" target="_blank" rel="noopener" style="--d:.23s">
+          <span class="social__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M21 4 3.4 10.9c-.8.3-.8 1.4.1 1.7l4.2 1.2 1.6 4.9c.2.7 1.1.9 1.6.3l2.2-2.5 4.4 3.2c.7.5 1.6.1 1.7-.7L22.5 5.6c.2-1-.6-1.8-1.5-1.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8 13.8 9.4-6.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <span class="social__body">
+            <span class="social__label">Telegram</span>
+            <span class="social__handle">t.me/alterteams1</span>
+          </span>
+          <span class="social__arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <img src="assets/logo-hex.png" alt="" width="34" height="34">
+      <div>
+        <p class="footer__name">ALTER<span>TEAMS</span></p>
+        <p class="footer__tag">Counter-Strike 2 · стримы почти каждый день</p>
+      </div>
+    </div>
+    <nav class="footer__links" aria-label="Подвал">
+      <a href="https://www.twitch.tv/alterteams" target="_blank" rel="noopener">Twitch</a>
+      <a href="https://t.me/alterteams1" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://www.tiktok.com/@alterteams" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.donationalerts.com/r/alter7ego" target="_blank" rel="noopener">Донат</a>
+    </nav>
+    <p class="footer__meta">© <span id="year">2026</span> AlterTeams. Не аффилирован с Twitch Interactive, Inc.</p>
+  </div>
+</footer>
+
+<!-- PLAYER MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel">
+    <div class="modal__head">
+      <p class="modal__title" id="modalTitle"><span class="dot dot--live" aria-hidden="true"></span><span id="modalTitleText">Эфир AlterTeams</span></p>
+      <button class="modal__close" type="button" data-close aria-label="Закрыть плеер">✕</button>
+    </div>
+    <div class="modal__player" id="modalPlayer"></div>
+    <p class="modal__note">Не видно плеер? <a href="https://www.twitch.tv/alterteams" target="_blank" rel="noopener">Открой стрим на Twitch</a>.</p>
+  </div>
+</div>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
