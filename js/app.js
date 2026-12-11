@@ -8,6 +8,7 @@
 const CONFIG = {
   login: 'alterteams',
   name: 'AlterTeams',
+  created: '2025-09-20T18:17:29Z',
   twitch: 'https://www.twitch.tv/alterteams',
   schedule: 'https://www.twitch.tv/alterteams/schedule',
   telegram: 'https://t.me/alterteams1',
@@ -473,6 +474,16 @@ playerFrame?.addEventListener('click', () => {
 
 const yearEl = $('#year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+// "Дней на Twitch" — считается от реальной даты создания канала.
+const daysEl = $('#daysOnTwitch');
+if (daysEl) {
+  const created = Date.parse(CONFIG.created);
+  if (!Number.isNaN(created)) {
+    const days = Math.max(1, Math.floor((Date.now() - created) / 86400000));
+    daysEl.textContent = String(days);
+  }
+}
 
 // Last, so the player chrome and cache rendering are fully wired up.
 loadStats();
